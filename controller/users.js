@@ -14,7 +14,7 @@ module.exports.createUser = async(req, res, next) => {
             if(err){
                 return next(err);
             }
-            req.flash("success", "Welcome to wanderlust!");
+            req.flash("success", "Welcome to Dwellio!");
             res.redirect("/listings");
         });
 
@@ -29,7 +29,7 @@ module.exports.renderLoginForm = (req, res) => {
 }
 
 module.exports.loginUser = async(req, res) =>{
-        req.flash("success", "Welcome back to wanderlust!");
+        req.flash("success", "Welcome back to Dwellio!");
         let redirectUrl = res.locals.redirectUrl || "/listings";
         res.redirect(redirectUrl);
 }
