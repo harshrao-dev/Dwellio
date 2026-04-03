@@ -1,0 +1,130 @@
+<% layout("/layouts/boilerplate") %>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-8 col-12">
+            <h3>Create new Listing:</h3>
+            <form method = "POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input name = "listing[title]" placeholder="enter title" type="text" class="form-control" 
+                    required>
+                    <div class="valid-feedback">Looks good!</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name = "listing[description]" placeholder="enter description" type="text" class="form-control" required 
+                    ></textarea>
+                    <div class="invalid-feedback">Please enter a short description</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload Image</label>
+                    <input name = "listing[image]" type="file" class="form-control" required>
+                    <div class="invalid-feedback">Please provide a valid image link.</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label class="form-label">Price</label>
+                            <input name="listing[price]" 
+                                type="number" 
+                                placeholder="enter price"
+                                class="form-control price-input" 
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label class="form-label">Country</label>
+                            <input name="listing[country]" 
+                                placeholder="enter country"
+                                type="text" 
+                                class="form-control" 
+                                required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3 col-6">
+                    <label class="form-label">Category</label>
+
+                    <div class="dropdown ">
+                        <button class="btn dropdown-toggle w-100 category-dropdown" type="button" data-bs-toggle="dropdown">
+                        Select Category
+                        </button>
+
+                        <ul class="dropdown-menu w-100">
+
+                        <li>
+                            <label class="dropdown-item">
+                            <input type="checkbox" name="listing[category][]" value="beach"> Beach
+                            </label>
+                        </li>
+
+                        <li>
+                            <label class="dropdown-item">
+                            <input type="checkbox" name="listing[category][]" value="mountain"> Mountain
+                            </label>
+                        </li>
+
+                        <li>
+                            <label class="dropdown-item">
+                            <input type="checkbox" name="listing[category][]" value="city"> City
+                            </label>
+                        </li>
+
+                        <li>
+                            <label class="dropdown-item">
+                            <input type="checkbox" name="listing[category][]" value="farmhouse"> Farmhouse
+                            </label>
+                        </li>
+
+                        <li>
+                            <label class="dropdown-item">
+                            <input type="checkbox" name="listing[category][]" value="camping"> Camping
+                            </label>
+                        </li>
+
+                        <li>
+                            <label class="dropdown-item">
+                            <input type="checkbox" name="listing[category][]" value="luxury"> Luxury
+                            </label>
+                        </li>
+
+                        <li>
+                            <label class="dropdown-item">
+                            <input type="checkbox" name="listing[category][]" value="homestay"> Homestay
+                            </label>
+                        </li>
+
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input name = "listing[location]" placeholder="enter location" type="text" class="form-control" required>
+                    <div class="invalid-feedback">Location should be valid.</div>
+                </div>
+
+                <!-- <div class="mb-3">
+                    <label class="form-label">Category</label><br>
+
+                    <input type="checkbox" name="listing[category][]" value="beach"> Beach<br>
+                    <input type="checkbox" name="listing[category][]" value="mountain"> Mountain<br>
+                    <input type="checkbox" name="listing[category][]" value="city"> City<br>
+                    <input type="checkbox" name="listing[category][]" value="farmhouse"> Farmhouse<br>
+                    <input type="checkbox" name="listing[category][]" value="camping"> Camping<br>
+                    <input type="checkbox" name="listing[category][]" value="luxury"> Luxury<br>
+                    <input type="checkbox" name="listing[category][]" value="homestay"> Homestay<br>
+                </div> -->
+
+                <button class="btn add-btn ">Add</button>
+                <br><br>
+            </form>
+        </div>
+    </div>
+</div>

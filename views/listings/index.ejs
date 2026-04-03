@@ -1,0 +1,73 @@
+<% layout("/layouts/boilerplate") %>
+
+<ul class="nav nav-pills filters-wrapper mt-3 mb-3">
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn active" data-type="all">All</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="price" data-value="budget">Budget</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="category" data-value="beach">Beach</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="category" data-value="mountain">Mountain</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="category" data-value="city">City</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="category" data-value="farmhouse">Farmhouse</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="category" data-value="camping">Camping</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="category" data-value="luxury">Luxury</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="category" data-value="homestay">Homestay</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="rating" data-value="top">Top Rated</button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link filter-btn" data-type="rating" data-value="new">New</button>
+  </li>
+
+</ul>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <% for(let listing of allListings){ %>
+    <a href="/listings/<%= listing._id %>" class="listing-link">
+        <div class="card column listing-card">
+            <img src="<%= listing.image.url %>" class="card-img-top" alt="..." style="height: 20rem"/>
+            <div class="card-img-overlay"></div>
+            <div class="card-body">
+                <p class="card-text"> 
+                    <b><%= listing.title %></b> <br>
+                    <% if(listing.reviewCount > 0){ %>
+                        <i class="fa-solid fa-star star-icon"></i>
+                        <%= listing.avgRating.toFixed(1) %> (<%= listing.reviewCount %>)
+                    <% } else { %>
+                        <span class="new-tag">New</span>
+                    <% } %>
+                    <br>
+                    &#8377; <%= listing.price.toLocaleString("en-IN")%>/night
+                </p>
+            </div>
+        </div>
+    </a>
+    <% } %>
+</div>
